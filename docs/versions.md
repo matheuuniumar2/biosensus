@@ -7,7 +7,7 @@
 | v1.0 | Pulse | Initial dashboard with six source and image files | [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/pulse-v1.0) |
 | v2.0 | BioSensus | Dashboard and login interfaces with eleven source, configuration, and image files | [v2.0 snapshot](https://github.com/matheuuniumar2/biosensus/tree/v2.0) · [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/biosensus-v2.0) |
 | v3.0 | BioSensus | Dashboard, History, and Settings screens, plus the independent login prototype | [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/biosensus-v3.0) |
-| v4.0 | BioSensus | Flask application, SQLite database, login, API, and tests | [Development branch](https://github.com/matheuuniumar2/biosensus/tree/feature/biosensus-v4.0) |
+| v4.0 | BioSensus | Flask application, SQLite database, login, API, and tests | [Current version on main](https://github.com/matheuuniumar2/biosensus/tree/main) |
 
 The project adopted the BioSensus name in version 2.0 to distinguish it from LG's Pulse brand. Versions 1.0 through 3.0 are frontend prototypes. Version 4.0 adds the Flask application and persistent demonstration data.
 
