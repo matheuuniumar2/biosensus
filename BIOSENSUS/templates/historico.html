@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/historico.css') }}">{% endblock %}
+{% block content %}
+  <main class="main-content">
+    <section class="toolbar">
+      <div class="date-range"><i class="bi bi-calendar3"></i><span id="dateLabel">—</span></div>
+      <div class="period-buttons" role="group" aria-label="Período do histórico">
+        <button class="period active" data-days="7">7 dias</button><button class="period" data-days="15">15 dias</button><button class="period" data-days="30">30 dias</button>
+        <button class="period" id="customPeriod">Personalizado</button>
+      </div>
+      <button class="export-btn" id="exportCsv"><i class="bi bi-download"></i> Exportar Relatório (CSV)</button>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="panel-heading"><div><h1>Evolução Temporal dos Indicadores</h1><p>Histórico consolidado do microclima e atividade foliar do dossel</p></div>
+        <div class="legend"><span><i class="dot green"></i> Temperatura foliar (°C)</span><span><i class="dot orange"></i> ΔT Ar-Dossel (°C)</span><span><i class="dot cyan"></i> gs condutância (mol/m²/s)</span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="historyChart" aria-label="Gráfico de evolução temporal dos indicadores"></canvas></div>
+    </section>
+
+    <section class="panel readings-panel">
+      <div class="readings-heading"><div><h2 id="tableTitle">Histórico de Leituras</h2><p>Leituras registradas para o talhão no período selecionado</p></div>
+        <label class="search-box"><i class="bi bi-search"></i><input id="searchInput" type="search" placeholder="Buscar registro..." aria-label="Buscar registro"></label>
+      </div>
+      <div class="table-scroll"><table><thead><tr><th>Data/Hora</th><th>Temp. ar</th><th>Umidade</th><th>Vel. vento</th><th>Radiação solar</th><th>VPD</th><th>Status</th></tr></thead><tbody id="readingsBody"></tbody></table></div>
+      <div class="table-footer"><span id="rowCount">—</span><span class="demo-note" id="demoNote" hidden><i class="bi bi-info-circle"></i> <span id="demoNoteText"></span></span></div>
+    </section>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/historico.js') }}"></script>{% endblock %}

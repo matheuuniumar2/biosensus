@@ -1,7 +1,18 @@
-# Conservative repository-root exclusions for future local artifacts.
-# The original interface folders, including .vscode/settings.json, stay tracked.
+# Local configuration
 /.env
 /.env.local
 /.env.*.local
 /Thumbs.db
 /.DS_Store
+
+# Python and local BioSensus data
+/.venv/
+/BIOSENSUS/.venv/
+/BIOSENSUS/.env
+__pycache__/
+*.py[cod]
+/BIOSENSUS/*.db
+/BIOSENSUS/*.db-*
+/BIOSENSUS/*.sqlite*
+/BIOSENSUS/.biosensus_secret
+/.biosensus_secret

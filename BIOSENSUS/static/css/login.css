@@ -51,7 +51,7 @@ button {
     overflow: hidden;
     background-image:
         linear-gradient(90deg, rgba(1, 20, 21, 0.15), rgba(1, 20, 21, 0.20)),
-        url("biosensus-background.png");
+        url("../img/biosensus-background.png");
     background-size: cover;
     background-position: center;
 }
@@ -360,3 +360,32 @@ button {
         text-align: right;
     }
 }
+
+/* =========================
+   ETAPAS (login → perfil)
+========================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Botão "Mostrar senha" em texto, no mesmo lugar e cor do ícone original */
+.toggle-password {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 4px;
+}
+
+#password {
+    padding-right: 84px;
+}
+
+/* Campo somente leitura (nome da propriedade) */
+.input-wrapper input[readonly] {
+    color: #9aaeb0;
+    background: rgba(255, 255, 255, 0.012);
+    border-style: dashed;
+    cursor: not-allowed;
+}
+.input-wrapper input[readonly]:focus { border-color: var(--border); box-shadow: none; }
+.input-group label small { color: #708486; font-size: 0.72rem; }

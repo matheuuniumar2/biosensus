@@ -469,7 +469,7 @@
                     rgba(2,13,21,0.95) 100%
                 ),
 
-                url("sidebar-image.png");
+                url("../img/sidebar-image.png");
             background-size: cover;
             background-position: center;
         }

@@ -6,9 +6,10 @@
 | --- | --- | --- | --- |
 | v1.0 | Pulse | Initial dashboard with six source and image files | [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/pulse-v1.0) |
 | v2.0 | BioSensus | Dashboard and login interfaces with eleven source, configuration, and image files | [v2.0 snapshot](https://github.com/matheuuniumar2/biosensus/tree/v2.0) · [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/biosensus-v2.0) |
-| v3.0 | BioSensus | Dashboard, History, and Settings screens, plus the independent login prototype | [Current branch](https://github.com/matheuuniumar2/biosensus/tree/main) |
+| v3.0 | BioSensus | Dashboard, History, and Settings screens, plus the independent login prototype | [Historical branch](https://github.com/matheuuniumar2/biosensus/tree/history/biosensus-v3.0) |
+| v4.0 | BioSensus | Flask application, SQLite database, login, API, and tests | [Development branch](https://github.com/matheuuniumar2/biosensus/tree/feature/biosensus-v4.0) |
 
-The project adopted the BioSensus name in version 2.0 to distinguish it from LG's Pulse brand. All versions are frontend prototypes with demonstration data.
+The project adopted the BioSensus name in version 2.0 to distinguish it from LG's Pulse brand. Versions 1.0 through 3.0 are frontend prototypes. Version 4.0 adds the Flask application and persistent demonstration data.
 
 ## Repository history
 
@@ -22,6 +23,7 @@ The v1.0 and v2.0 snapshots each have a SHA-256 manifest for their original appl
 
 - **`main`** contains the current BioSensus project and documentation.
 - **`history/pulse-v1.0`** contains the historical Pulse dashboard and its documentation.
+- **`history/biosensus-v2.0` and `history/biosensus-v3.0`** preserve the two previous BioSensus prototypes.
 - **Development branches** isolate future changes for review.
 - **Commits** record changes and preserve earlier snapshots.
 - **`v1.0` and `v2.0` tags** mark the original archived snapshots. Their documentation reflects the state at the time of tagging; branch documentation may be updated afterward.
@@ -39,4 +41,4 @@ Preserve existing commits and published tags so earlier versions remain availabl
 
 ## Viewing earlier versions
 
-Use the branch/tag selector above the GitHub file list to choose `v1.0` or `v2.0`. Use **Commits** to inspect individual changes. Return to `main` for current documentation.
+Use the branch/tag selector above the GitHub file list to choose a historical branch or an original snapshot tag. Use **Commits** to inspect individual changes. Return to `main` for current documentation.
