@@ -1,0 +1,78 @@
+/* Estados dinâmicos da integração com a API (carregando, vazio, erro, desatualizado, sem dado).
+   Somente ACRESCENTA classes de modificação; não altera nenhuma regra visual existente. */
+
+/* mensagens na sidebar */
+.plot-list-msg { color: #6d8490; font-size: 9px; padding: 6px 8px; line-height: 1.4; }
+.plot-list-msg button { background: none; border: 0; color: #39e75f; cursor: pointer; font-size: 9px; padding: 0; text-decoration: underline; }
+
+/* banner de aviso/erro no topo do conteúdo */
+.data-banner { margin: 0 18px 12px; padding: 9px 12px; border-radius: 8px; font-size: 11px; line-height: 1.4;
+    display: flex; align-items: center; gap: 8px; border: 1px solid #123746; background: #041722; color: #b9c6ca; }
+.data-banner[hidden] { display: none; }
+.data-banner.is-error { border-color: #a92d3d; background: #2a0f17; color: #ff9aa2; }
+.data-banner.is-warn { border-color: #a56b00; background: #2c2008; color: #ffc65a; }
+.data-banner.is-info { border-color: #1f5a73; color: #9fd8ea; }
+.main > .data-banner:first-child { margin-top: 10px; }
+
+/* valores ausentes */
+.is-missing { color: #68818d !important; font-size: 11px !important; font-weight: 500 !important; }
+
+/* indicador "atualizado" */
+.weather-update.is-stale, .weather-update.is-stale i { color: #ffc65a; }
+.weather-update.is-demo i { color: #06c5df; }
+
+/* estado geral (badge da fisiologia) */
+.physiology-status.is-atencao, .physiology-status.is-desatualizado { color: #ffb51c; background: rgba(255,181,28,.07); border-color: rgba(255,181,28,.25); }
+.physiology-status.is-atencao span, .physiology-status.is-desatualizado span { background: #ffb51c; box-shadow: 0 0 7px #ffb51c; }
+.physiology-status.is-desfavoravel { color: #ff5c64; background: rgba(255,92,100,.07); border-color: rgba(255,92,100,.28); }
+.physiology-status.is-desfavoravel span { background: #ff5c64; box-shadow: 0 0 7px #ff5c64; }
+.physiology-status.is-indeterminado { color: #8aa1ad; background: rgba(138,161,173,.07); border-color: rgba(138,161,173,.25); }
+.physiology-status.is-indeterminado span { background: #8aa1ad; box-shadow: none; }
+
+/* conclusão */
+.system-conclusion.is-atencao .conclusion-main strong, .system-conclusion.is-atencao .conclusion-icon,
+.system-conclusion.is-desatualizado .conclusion-main strong, .system-conclusion.is-desatualizado .conclusion-icon { color: #ffb51c; }
+.system-conclusion.is-desfavoravel .conclusion-main strong, .system-conclusion.is-desfavoravel .conclusion-icon { color: #ff5c64; }
+.system-conclusion.is-indeterminado .conclusion-main strong, .system-conclusion.is-indeterminado .conclusion-icon { color: #8aa1ad; }
+.system-conclusion .conclusion-main strong { font-size: 17px; }
+.conclusion-item p i.is-warn { color: #ffb51c; }
+.conclusion-item p i.is-bad { color: #ff5c64; }
+.conclusion-item p i.is-na { color: #8aa1ad; }
+.conclusion-note { display: block; color: #68818d; font-size: 9px; margin-top: 4px; }
+
+/* cartões de condição */
+.weather-good.is-atencao, .status-value.is-atencao { color: #ffb51c !important; }
+.weather-good.is-desfavoravel, .status-value.is-desfavoravel { color: #ff5c64 !important; }
+.weather-good.is-indeterminado, .status-value.is-indeterminado { color: #8aa1ad !important; }
+.status-value.is-neutral { color: #e4eef2 !important; }
+
+/* gráficos sem dados */
+.chart-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #68818d; font-size: 11px; text-align: center; padding: 0 12px; pointer-events: none; }
+
+/* alerta térmico oculto quando não há dado */
+.thermal-alert[hidden] { display: none; }
+
+/* histórico */
+.status.indeterminado { color: #8aa1ad; background: #172234; border: 1px solid #2a3a50; }
+td.is-missing { font-size: inherit !important; color: #55657a !important; }
+.empty-row td { text-align: center; padding: 18px 11px; color: #8190a5; }
+.empty-row.is-error td { color: #ff9aa2; }
+
+/* configurações */
+.config-actions #saveMessage.error { color: #ff5c64; }
+.fields-grid input.invalid, .fields-grid select.invalid { border-color: #a92d3d; }
+.plot-config.is-inactive { opacity: .6; }
+.plot-config.is-inactive em { color: #8aa1ad; }
+.sensor-row .status.is-planned { color: #ffb51c; border-color: #a56b00; }
+.sensor-row .status.is-off { color: #8aa1ad; border-color: #2a3a50; }
+.config-empty { color: #8fa0b4; font-size: 10px; margin: 0; }
+
+/* aviso rápido (mesmo estilo já usado no Histórico, agora disponível em todas as páginas) */
+.toast{position:fixed;bottom:20px;right:20px;z-index:20;background:#132335;border:1px solid #2c4058;border-radius:8px;padding:12px 16px;color:#dfe9f5;box-shadow:0 10px 35px #0008;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;font-size:12px}.toast.show{opacity:1;transform:translateY(0)}
+.chart-empty[hidden], .demo-note[hidden] { display: none; }
+
+/* Botão Sair (barra superior) */
+.logout-form { margin: 0; display: flex; }
+.logout-btn { background: transparent; border: none; color: inherit; font-size: 18px; padding: 8px; border-radius: 8px; cursor: pointer; opacity: .8; }
+.logout-btn:hover, .logout-btn:focus-visible { opacity: 1; background: rgba(255, 255, 255, .08); }

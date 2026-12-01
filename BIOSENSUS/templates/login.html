@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOSENSUS | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+    <main class="login-page">
+
+        <!-- Área visual -->
+        <section class="visual-side">
+            <div class="visual-overlay"></div>
+
+            <div class="brand" aria-label="BIOSENSUS">
+                <img class="brand-logo" src="{{ url_for('static', filename='img/logo-biosenus.png') }}" alt="Logo BIOSENSUS">
+                <h1>BIOSENSUS</h1>
+            </div>
+        </section>
+
+        <!-- Área de login -->
+        <section class="login-side">
+            <div class="login-card">
+
+                <div class="brand-mobile" aria-label="BIOSENSUS">
+                    <img class="brand-logo" src="{{ url_for('static', filename='img/logo-biosenus.png') }}" alt="Logo BIOSENSUS">
+                    <h1>BIOSENSUS</h1>
+                </div>
+
+                <div class="welcome" id="welcome">
+                    <h2>Bem-vindo de volta!</h2>
+                    <p>Acesse sua conta para continuar<br>acompanhando seu talhão.</p>
+                </div>
+
+                <!-- ETAPA 1: ID da fazenda + senha -->
+                <form id="loginForm" novalidate>
+
+                    <div class="input-group">
+                        <label for="id_fazenda">ID da fazenda</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">◯</span>
+                            <input
+                                type="text"
+                                id="id_fazenda"
+                                name="id_fazenda"
+                                placeholder="ID da fazenda"
+                                autocomplete="username"
+                                autocapitalize="characters"
+                                spellcheck="false"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">▣</span>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Mostrar senha"
+                                aria-controls="password"
+                                aria-pressed="false"
+                            >Mostrar</button>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            <span class="checkmark"></span>
+                            <span>Lembrar de mim</span>
+                        </label>
+
+                        <a href="#" id="forgotPassword">Esqueceu sua senha?</a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        <span>Entrar</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <p class="status-message" id="statusMessage"></p>
+
+                </form>
+
+                <!-- ETAPA 2: nome da propriedade e como quer ser chamado -->
+                <form id="profileForm" novalidate hidden>
+
+                    <div class="input-group">
+                        <label for="farmName">Nome da propriedade <small id="farmHint">(vinculado ao ID da fazenda)</small></label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">▣</span>
+                            <input
+                                type="text"
+                                id="farmName"
+                                name="farmName"
+                                placeholder="Nome da propriedade"
+                                autocomplete="organization"
+                                maxlength="80"
+                                readonly
+                                tabindex="-1"
+                                aria-describedby="farmHint"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="userName">Como gostaria de ser chamado?</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">◯</span>
+                            <input
+                                type="text"
+                                id="userName"
+                                name="userName"
+                                placeholder="Seu nome"
+                                autocomplete="nickname"
+                                maxlength="60"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <a href="#" id="backToLogin">← Voltar</a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        <span>Continuar</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                    <p class="status-message" id="profileMessage"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

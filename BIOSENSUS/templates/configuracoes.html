@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Configurações{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/configuracoes.css') }}">{% endblock %}
+{% block content %}
+<main class="main config-main">
+  <div class="config-grid">
+    <div class="config-left">
+      <section class="config-card profile-card">
+        <h2>Perfil do Usuário</h2>
+        <div class="fields-grid">
+          <label>Nome Completo<input id="nome" maxlength="100"></label>
+          <label>E-mail principal<input id="email" type="email" maxlength="120"></label>
+          <label>Fazenda Padrão<input id="fazenda" maxlength="100"></label>
+          <label>Idioma de preferência<select id="idioma"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></label>
+        </div>
+      </section>
+      <section class="config-card limits-card">
+        <h2>Limiares de Alerta Fisiológico</h2>
+        <p class="card-description">Configure as faixas operacionais e fisiológicas. Valores fora desses intervalos geram alertas no sistema. São parâmetros do projeto/usuário e ainda precisam de validação agronômica.</p>
+        <div class="fields-grid">
+          <label>Temperatura foliar máxima (°C)<input type="number" step="0.1" id="limite_temperatura_dossel"></label>
+          <label>Temperatura foliar mínima (°C)<input type="number" step="0.1" id="limite_temperatura_dossel_min"></label>
+          <label>VPD crítico máximo (kPa)<input type="number" step="0.1" id="limite_vpd"></label>
+          <label>Umidade do solo mínima (%)<input type="number" step="1" id="limite_umidade_solo"></label>
+          <label>Condutância mínima (gs)<input type="number" step="0.01" id="limite_condutancia"></label>
+          <label>ΔT limite ar-dossel (°C)<input type="number" step="0.1" id="limite_delta_ar_dossel"></label>
+        </div>
+      </section>
+    </div>
+    <div class="config-right">
+      <section class="config-card alerts-card">
+        <h2>Alertas e Notificações</h2>
+        <p class="card-description">Preferências salvas no banco. O envio externo de notificações ainda não está implementado nesta etapa.</p>
+        <div class="alert-row"><div><strong>Estresse Hídrico Crítico</strong><p>Notificar caso o estresse hídrico registrado mude para Alto.</p></div><label class="switch"><input type="checkbox" id="notif_estresse_hidrico"><span></span></label></div>
+        <div class="alert-row"><div><strong>Temperatura de Dossel Extrema</strong><p>Notificar quando a temperatura foliar ultrapassar o limite máximo configurado.</p></div><label class="switch"><input type="checkbox" id="notif_temp_dossel"><span></span></label></div>
+        <div class="alert-row"><div><strong>VPD Fora da Faixa Recomendada</strong><p>Notificar quando o VPD ultrapassar o limite configurado.</p></div><label class="switch"><input type="checkbox" id="notif_vpd"><span></span></label></div>
+        <div class="alert-row"><div><strong>Queda Rápida de Umidade de Solo</strong><p>Alertar quando o teor de água do solo cair mais de 5% em 12 horas.</p></div><label class="switch"><input type="checkbox" id="notif_queda_umidade_solo"><span></span></label></div>
+      </section>
+      <section class="config-card integrations-card">
+        <h2>Integrações e Sensores</h2>
+        <div id="sensorsList"><p class="config-empty">Carregando…</p></div>
+      </section>
+    </div>
+  </div>
+  <section class="config-card plots-card">
+    <div class="plots-heading"><div><h2>Gerenciamento de Talhões</h2><p class="card-description">Adicione, desative ou edite as propriedades de plantio das suas parcelas de terra. Desativar preserva todo o histórico.</p></div><button class="primary-btn" id="novoTalhao"><i class="bi bi-plus-lg"></i> Novo Talhão</button></div>
+    <div class="plots-grid" id="plotsGrid"><p class="config-empty">Carregando…</p></div>
+  </section>
+  <div class="config-actions"><span id="saveMessage" role="status"></span><button class="secondary-btn" id="resetar">Restaurar padrão</button><button class="primary-btn" id="salvar"><i class="bi bi-check2"></i> Salvar configurações</button></div>
+</main>
+
+<dialog id="plotDialog" class="plot-dialog" aria-labelledby="plotDialogTitle">
+  <form id="plotForm" method="dialog" novalidate>
+    <h2 id="plotDialogTitle">Novo Talhão</h2>
+    <div class="dialog-fields">
+      <label class="wide">Nome do talhão *<input id="pf_nome" maxlength="80" autocomplete="off" required></label>
+      <label>Código <small>(vazio = gerar automático)</small><input id="pf_identificacao" maxlength="30" placeholder="ex.: TAL-07" autocomplete="off"></label>
+      <label>Área (hectares) *<input id="pf_area" inputmode="decimal" placeholder="ex.: 12,5" autocomplete="off" required></label>
+      <label>Cultura<input id="pf_cultura" maxlength="40" value="Soja" autocomplete="off"></label>
+      <label>Estádio fenológico <small>(opcional)</small><input id="pf_estagio" maxlength="60" placeholder="ex.: V5, R1" autocomplete="off"></label>
+    </div>
+    <p class="dialog-error" id="plotFormError" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary-btn" id="plotCancel">Cancelar</button>
+      <button type="submit" class="primary-btn" id="plotSubmit">Cadastrar talhão</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/configuracoes.js') }}"></script>{% endblock %}

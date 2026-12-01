@@ -1,3 +1,4 @@
-# Preserve original bytes, including mixed line endings, in Git and checkouts.
+# Preserve source bytes, including mixed line endings, in Git and checkouts.
+/BIOSENSUS/** -text -filter -ident -working-tree-encoding
 /BIOSENSUS_Dashboard_principal/** -text -filter -ident -working-tree-encoding
 /Login_BIOSENSUS/** -text -filter -ident -working-tree-encoding

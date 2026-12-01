@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard{% endblock %}
+{% block content %}
+<main class="main">
+<div class="data-banner" id="statusBanner" role="status" hidden></div>
+
+<section class="dashboard-top">
+
+    <!-- CARD — TEMPERATURA DE DOSSEL -->
+    <div class="thermal-card">
+        <div class="thermal-header">
+            <div class="thermal-title">
+                <div class="thermal-icon"><i class="bi bi-thermometer-half"></i></div>
+                <div>
+                    <h2 style="font-size: 18px;">Temperatura de Dossel</h2>
+                    <span style="font-size: 12px;">Visão espacial da temperatura das plantas no talhão · imagem ilustrativa</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="thermal-map">
+            <img src="{{ url_for('static', filename='img/talhao-ideal.png') }}" alt="Mapa térmico ilustrativo do talhão" class="thermal-image" id="thermalImg">
+            <div class="map-overlay"></div>
+
+            <div class="thermal-alert" id="thermalAlert" hidden>
+                <div class="alert-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                <div>
+                    <strong>Condição de estresse térmico detectada</strong>
+                    <span id="thermalAlertText"></span>
+                </div>
+            </div>
+
+            <div class="temperature-scale">
+                <span style="font-size: 10px;">Temperatura (°C)</span>
+                <div class="scale-content">
+                    <div class="scale-gradient"></div>
+                    <div class="scale-values">
+                        <span style="font-size: 12px;">45</span>
+                        <span style="font-size: 12px;">40</span>
+                        <span style="font-size: 12px;">35</span>
+                        <span style="font-size: 12px;">30</span>
+                        <span style="font-size: 12px;">25</span>
+                        <span style="font-size: 12px;">20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARD — CONDIÇÕES FISIOLÓGICAS -->
+    <div class="physiology-card">
+        <div class="physiology-header">
+            <div>
+                <span class="section-label" id="physLabel">TALHÃO</span>
+                <h2>Condições Fisiológicas</h2>
+            </div>
+            <div class="physiology-status" id="physStatus"><span></span><b style="font-weight:inherit" id="physStatusText">—</b></div>
+        </div>
+
+        <div class="physiology-grid">
+            <div class="info-card">
+                <div class="info-icon green"><i class="bi bi-thermometer-half"></i></div>
+                <div class="info-content"><span>Temperatura foliar</span>
+                    <strong data-f="temperatura_dossel" data-dec="1" data-unit="°C"></strong></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon cyan"><i class="bi bi-thermometer"></i></div>
+                <div class="info-content"><span>ΔT Ar-Dossel</span>
+                    <strong data-f="delta_ar_dossel" data-dec="1" data-unit="°C"></strong></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon green"><i class="bi bi-wind"></i></div>
+                <div class="info-content"><span>Condutância (gs)</span>
+                    <strong data-f="condutancia_estomatica" data-dec="2" data-unit="mol/m²s"></strong></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon green"><i class="bi bi-droplet"></i></div>
+                <div class="info-content"><span>Estresse hídrico</span>
+                    <strong class="status-value" id="estresseHidrico">—</strong>
+                    <small class="status-sub" id="estresseHidricoSub"></small></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon cyan"><i class="bi bi-moisture"></i></div>
+                <div class="info-content"><span>Umidade do solo</span>
+                    <strong data-f="umidade_solo" data-dec="0" data-unit="%"></strong></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon blue"><i class="bi bi-cloud-sun"></i></div>
+                <div class="info-content"><span>VPD</span>
+                    <strong data-f="vpd" data-dec="2" data-unit="kPa"></strong>
+                    <small class="status-sub" data-vpd-sub></small></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon yellow"><i class="bi bi-sun"></i></div>
+                <div class="info-content"><span>Radiação</span>
+                    <strong data-f="radiacao_solar" data-dec="0" data-unit="W/m²"></strong></div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon green"><i class="bi bi-flower1"></i></div>
+                <div class="info-content"><span>Estádio fenológico</span>
+                    <strong id="estagio">—</strong>
+                    <small class="status-sub" id="fase"></small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CARD — CONDIÇÕES METEOROLÓGICAS -->
+<section class="weather-card">
+    <div class="weather-header">
+        <div class="weather-title">
+            <div class="weather-title-icon"><i class="bi bi-cloud-sun"></i></div>
+            <div>
+                <span class="weather-label" id="weatherLabel">TALHÃO</span>
+                <h2 style="font-size: 18px;">Condições Meteorológicas</h2>
+                <p style="font-size: 12px;">Condições ambientais registradas no talhão</p>
+            </div>
+        </div>
+        <div class="weather-update" id="weatherUpdate"><i class="bi bi-clock"></i><span id="updateText">Carregando…</span></div>
+    </div>
+
+    <div class="weather-grid">
+        <div class="weather-info-card">
+            <div class="weather-icon green"><i class="bi bi-thermometer-half"></i></div>
+            <div class="weather-info"><span>Temperatura do ar</span>
+                <strong data-f="temperatura_ar" data-dec="1" data-unit="°C"></strong></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon cyan"><i class="bi bi-droplet"></i></div>
+            <div class="weather-info"><span>Umidade relativa</span>
+                <strong data-f="umidade_relativa" data-dec="0" data-unit="%"></strong></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon blue"><i class="bi bi-wind"></i></div>
+            <div class="weather-info"><span>Velocidade do vento</span>
+                <strong data-f="velocidade_vento" data-dec="1" data-unit="km/h" data-mult="3.6"></strong></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon yellow"><i class="bi bi-sun"></i></div>
+            <div class="weather-info"><span>Radiação solar</span>
+                <strong data-f="radiacao_solar" data-dec="0" data-unit="W/m²"></strong></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon cyan"><i class="bi bi-cloud-sun"></i></div>
+            <div class="weather-info"><span>VPD</span>
+                <strong data-f="vpd" data-dec="2" data-unit="kPa"></strong>
+                <small class="weather-status" data-vpd-sub></small></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon blue"><i class="bi bi-cloud-rain"></i></div>
+            <div class="weather-info"><span>Precipitação</span>
+                <strong data-f="precipitacao" data-dec="1" data-unit="mm"></strong>
+                <small class="weather-status" id="chuvaSub"></small></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon cyan"><i class="bi bi-cloud"></i></div>
+            <div class="weather-info"><span>Nebulosidade</span>
+                <strong data-f="nebulosidade" data-dec="0" data-unit="%"></strong></div>
+        </div>
+        <div class="weather-info-card">
+            <div class="weather-icon green" id="condIconBox"><i class="bi bi-check-circle" id="condIcon"></i></div>
+            <div class="weather-info"><span>Condição para aplicação</span>
+                <strong class="weather-good" id="condAplicacao">—</strong></div>
+        </div>
+    </div>
+</section>
+
+<!-- EVOLUÇÃO — GRÁFICOS -->
+<section class="evolution-section">
+    <div class="evolution-card">
+        <div class="evolution-header">
+            <div><h3 style="font-size: 18px;">EVOLUÇÃO METEOROLÓGICA <span class="range-label">(últimas 24h)</span></h3></div>
+        </div>
+        <div class="chart-legend">
+            <span style="font-size: 12px;"><i class="legend-line temperature"></i>Temperatura (°C)</span>
+            <span style="font-size: 12px;"><i class="legend-line humidity"></i>Umidade (%)</span>
+            <span style="font-size: 12px;"><i class="legend-line vpd"></i>VPD (kPa)</span>
+            <span style="font-size: 12px;"><i class="legend-line radiation"></i>Radiação (W/m²)</span>
+        </div>
+        <div class="chart-container"><canvas id="meteorologicalChart"></canvas><div class="chart-empty" id="metEmpty" hidden></div></div>
+    </div>
+
+    <div class="evolution-card">
+        <div class="evolution-header">
+            <div><h3 style="font-size: 18px;">EVOLUÇÃO FISIOLÓGICA <span class="range-label">(últimas 24h)</span></h3></div>
+        </div>
+        <div class="chart-legend">
+            <span style="font-size: 12px;"><i class="legend-line leaf-temperature"></i>Temperatura foliar</span>
+            <span style="font-size: 12px;"><i class="legend-line delta"></i>ΔT</span>
+            <span style="font-size: 12px;"><i class="legend-line conductance"></i>gs (condutância)</span>
+        </div>
+        <div class="chart-container"><canvas id="physiologicalChart"></canvas><div class="chart-empty" id="phyEmpty" hidden></div></div>
+    </div>
+</section>
+
+<!-- CONCLUSÃO DO SISTEMA -->
+<section class="system-conclusion" id="conclusion">
+    <div class="conclusion-icon"><i class="bi bi-leaf"></i></div>
+    <div class="conclusion-main">
+        <span class="conclusion-label">CONCLUSÃO DO SISTEMA</span>
+        <strong id="concStatus">—</strong>
+        <p id="concSub"></p>
+    </div>
+    <div class="conclusion-divider"></div>
+    <div class="conclusion-item">
+        <div class="conclusion-item-icon"><i class="bi bi-diagram-3"></i></div>
+        <div>
+            <span class="conclusion-item-title">Fisiologia da planta</span>
+            <p id="concFisio"></p>
+        </div>
+    </div>
+    <div class="conclusion-divider"></div>
+    <div class="conclusion-item">
+        <div class="conclusion-item-icon"><i class="bi bi-cloud-sun"></i></div>
+        <div>
+            <span class="conclusion-item-title">Condições operacionais</span>
+            <p id="concMeteo"></p>
+        </div>
+    </div>
+</section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

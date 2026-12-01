@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOSENSUS | {% block titulo %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style_page_1.css') }}">
+    {% block css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/api-states.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <img src="{{ url_for('static', filename='img/logo-biosenus.png') }}" alt="BIOSENSUS" class="logo">
+        <span style="font-size: 15px;">BIOSENSUS</span>
+
+        <nav class="nav-links" aria-label="Navegação principal">
+            <a href="{{ url_for('pagina_dashboard') }}" class="nav-link{{ ' active' if ativo == 'dashboard' }}"><i class="bi bi-house-fill"></i><span>Dashboard</span></a>
+            <a href="{{ url_for('pagina_historico') }}" class="nav-link{{ ' active' if ativo == 'historico' }}"><i class="bi bi-clock-history"></i><span>Histórico</span></a>
+            <a href="{{ url_for('pagina_config') }}" class="nav-link{{ ' active' if ativo == 'configuracoes' }}"><i class="bi bi-gear"></i><span>Configurações</span></a>
+        </nav>
+
+        <div class="navbar-right">
+            <button class="notification" id="bell" aria-label="Notificações"><i class="bi bi-bell"></i><span class="notification-dot" id="bellDot" style="display:none"></span></button>
+            <div class="nav-separator"></div>
+            <div class="user">
+                <div class="avatar"><i class="bi bi-person-fill"></i></div>
+                <div class="user-info">
+                    <strong>{{ (usuario.perfil | capitalize) if usuario else 'Usuário' }}</strong>
+                    <span id="navFarm">{{ (usuario.fazenda or '') if usuario else '' }}</span>
+                </div>
+                <i class="bi bi-chevron-down user-arrow"></i>
+            </div>
+            <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+                <button type="submit" class="logout-btn" title="Sair" aria-label="Sair"><i class="bi bi-box-arrow-right"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="farm">
+                <div class="farm-icon"><i class="bi bi-leaf"></i></div>
+                <div class="farm-info">
+                    <strong id="sideFarm">{{ (usuario.fazenda or '') if usuario else '' }}</strong>
+                    <span id="sideFarmLocal">{{ (usuario.fazenda_local or '') if usuario else '' }}</span>
+                </div>
+                <i class="bi bi-chevron-down farm-arrow"></i>
+            </div>
+
+            <div class="plots-title">Talhões</div>
+            <div id="plotList"><div class="plot-list-msg">Carregando talhões…</div></div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="farm-image"><img src="{{ url_for('static', filename='img/sidebar-image.png') }}" alt=""></div>
+            <div class="farm-message">
+                <p>Mais dados.<br>Melhores decisões.<br>Mais produtividade.</p>
+            </div>
+        </div>
+    </aside>
+
+    {% block content %}{% endblock %}
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
